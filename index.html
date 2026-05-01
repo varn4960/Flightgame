@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Flights to You</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="game-shell">
+      <section class="game-stage intro" aria-label="Flights to You game">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+
+        <div id="startOverlay" class="overlay">
+          <div class="overlay-panel">
+            <p class="eyebrow">A tiny travel story</p>
+            <h1>Flights to You</h1>
+            <p class="story-copy">
+              Start in San Jose, collect passport stamps, board each flight, and travel
+              through every connection until the final arrival in Austin.
+            </p>
+            <div class="style-picker" aria-label="Choose character style">
+              <p class="style-title">Choose her travel look</p>
+              <div class="style-options">
+                <button class="style-option selected" data-outfit="stripes" type="button">
+                  <span class="mini-look stripes"></span>
+                  <span>Striped top</span>
+                </button>
+                <button class="style-option" data-outfit="artist" type="button">
+                  <span class="mini-look artist"></span>
+                  <span>Libra artist</span>
+                </button>
+                <button class="style-option" data-outfit="airport" type="button">
+                  <span class="mini-look airport"></span>
+                  <span>Modern boots</span>
+                </button>
+              </div>
+            </div>
+            <button id="startButton" type="button">Start journey</button>
+          </div>
+        </div>
+
+        <div id="endingOverlay" class="overlay hidden">
+          <div class="overlay-panel ending-card">
+            <p class="eyebrow">Arrivals</p>
+            <h2>You made it.</h2>
+            <p id="endingText" class="story-copy">
+              Every airport, every sky, every little detour led to Austin.
+            </p>
+            <button id="restartButton" type="button">Play again</button>
+          </div>
+        </div>
+
+        <div class="hud">
+          <div>
+            <span class="hud-label">Route</span>
+            <strong id="routeName">SJC to LAX</strong>
+          </div>
+          <div>
+            <span class="hud-label">Stamps</span>
+            <strong id="stampCount">0/3</strong>
+          </div>
+          <div>
+            <span class="hud-label">Hearts</span>
+            <strong id="heartCount">3</strong>
+          </div>
+        </div>
+
+        <div id="message" class="message">Collect every stamp, then board the flight.</div>
+
+        <div class="mobile-controls" aria-label="Touch controls">
+          <button class="control" data-key="left" type="button" aria-label="Move left">Left</button>
+          <button class="control" data-key="jump" type="button" aria-label="Jump">Jump</button>
+          <button class="control" data-key="slide" type="button" aria-label="Slide right">Slide</button>
+          <button class="control" data-key="right" type="button" aria-label="Move right">Right</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./game.js"></script>
+  </body>
+</html>
